@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#05060a" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ММЦ готовность"><script>try{var m=localStorage.getItem("io-theme")||"auto";document.documentElement.dataset.theme=(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script><title>ММЦ Мосфильмовская — готовность помещений</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#05060a" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="control level"><script>try{var m=localStorage.getItem("io-theme")||"auto";document.documentElement.dataset.theme=(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script><title>control level</title>
 <style>:root{--cds-dur-slow:.4s;--cds-ease-out:cubic-bezier(.2,.8,.2,1);--font-anthropic-sans:system-ui,sans-serif}html,body{margin:0;background:#d6d8d7}#dash-root{max-width:1600px;margin:0 auto;padding:16px}#g-grid,#lb{display:none!important}#g-live iframe{display:block;width:100%;height:min(75vh,820px);border:0;border-radius:18px;background:#fff}#g-live .gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 #g-live .gl-t{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#e9eaea;text-decoration:none;color:var(--ink)}
 #g-live .gl-t:first-child{grid-column:span 2;grid-row:span 2}
@@ -1071,7 +1071,7 @@ html.io-paged .sx-sec:not(.io-cur){display:none!important}
   <!-- HERO -->
   <section class="sx-sec sx-grid-bg" id="overview">
     <div class="sx-top">
-      <div class="sx-brand"><span class="sx-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke-opacity=".45"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></span>ММЦ Мосфильмовская</div>
+      <div class="sx-brand"><span class="sx-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke-opacity=".45"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></span>control level</div>
       <div class="sx-right">
         <span>Обход <b id="walk" data-source="summary" data-field="last_walk" class="dash-skeleton">—</b></span>
         <button class="sx-btn" type="button" id="refresh"><i><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></i>Обновить</button>
@@ -2339,7 +2339,7 @@ dash.calc('norm_issues', {
   /* --- верхняя панель --- */
   var NAV=[['overview','Обзор'],['plan','Схема'],['profile','Помещения'],['systems','Этажи'],['works','Работы'],['rooms','Таблица']];
   var top=mk('header','hv-top');
-  top.innerHTML='<div class="hv-brand"><span class="hv-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4.5" y="4.5" width="15" height="15" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span><b>ММЦ Мосфильмовская</b><small>Готовность помещений</small></span></div>'+
+  top.innerHTML='<div class="hv-brand"><span class="hv-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4.5" y="4.5" width="15" height="15" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span><b>control level</b><small>Готовность помещений</small></span></div>'+
     '<nav class="hv-nav" aria-label="Разделы">'+NAV.map(function(n){return '<button type="button" data-go="'+n[0]+'">'+n[1]+'</button>'}).join('')+'</nav>'+
     '<div class="hv-act"><label class="hv-search">'+svg('search')+'<input id="hv-q" type="search" placeholder="Поиск помещения" autocomplete="off"><kbd>/</kbd><div class="hv-sugg" id="hv-sugg"></div></label>'+
     '<a class="hv-ic" href="'+SHEET+'" target="_blank" rel="noopener noreferrer" title="Google-таблица">'+svg('sheet')+'</a></div>';

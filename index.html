@@ -2643,4 +2643,272 @@ window.__boot();
   dash.onData(run);run();
 })();
 
-</script><script src="assets/quality.js"></script></div></body></html>
+</script><script src="assets/quality.js"></script></div><style id="visual-pro-patch">
+  /* 1. Усиленная система переменных Liquid Glass Pro */
+  :root {
+    --pro-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --pro-glass: rgba(255, 255, 255, 0.56);
+    --pro-glass-hover: rgba(255, 255, 255, 0.78);
+    --pro-border: rgba(255, 255, 255, 0.72);
+    --pro-highlight: rgba(255, 255, 255, 0.92);
+    --pro-shadow:
+      0 1px 1px rgba(15, 23, 42, 0.03),
+      0 8px 24px -6px rgba(15, 23, 42, 0.08),
+      0 24px 48px -16px rgba(15, 23, 42, 0.14);
+    --pro-shadow-hover:
+      0 2px 4px rgba(15, 23, 42, 0.04),
+      0 14px 32px -6px rgba(15, 23, 42, 0.12),
+      0 32px 64px -16px rgba(15, 23, 42, 0.20);
+  }
+
+  html[data-theme="dark"] {
+    --pro-glass: rgba(32, 34, 42, 0.52);
+    --pro-glass-hover: rgba(44, 47, 58, 0.72);
+    --pro-border: rgba(255, 255, 255, 0.13);
+    --pro-highlight: rgba(255, 255, 255, 0.24);
+    --pro-shadow:
+      0 1px 1px rgba(0, 0, 0, 0.35),
+      0 12px 28px -8px rgba(0, 0, 0, 0.55),
+      0 28px 56px -18px rgba(0, 0, 0, 0.75);
+    --pro-shadow-hover:
+      0 4px 12px rgba(0, 0, 0, 0.45),
+      0 20px 44px -10px rgba(0, 0, 0, 0.70);
+  }
+
+  /* 2. Плавный скролл и табличные цифры во всём интерфейсе */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  #dash-root .sx-kpi-v,
+  #dash-root .sx-dial-n,
+  #dash-root .sx-rc-p,
+  #dash-root .sx-wk-v span,
+  #dash-root .rd-v,
+  #dash-root .sx-tbl td.num,
+  #dash-root .sx-floor b,
+  #dash-root .sx-ring b {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+  }
+
+  /* 3. Спекулярные стеклянные карточки с бликом по верхней грани */
+  #dash-root .sx-glass,
+  #dash-root .sx-kpi,
+  #dash-root .sx-types,
+  #dash-root .sx-dialbox.rd,
+  #dash-root .sx-card,
+  #dash-root .sx-wk,
+  #dash-root .sx-floor,
+  #dash-root .sx-panel,
+  #dash-root .sx-scroll,
+  #dash-root .io-doors {
+    background:
+      linear-gradient(165deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 42%),
+      var(--pro-glass) !important;
+    backdrop-filter: blur(32px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+    border: 1px solid var(--pro-border) !important;
+    box-shadow:
+      inset 0 1px 0 0 var(--pro-highlight),
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.08),
+      var(--pro-shadow) !important;
+    transition: transform 0.38s var(--pro-ease), box-shadow 0.38s var(--pro-ease), background 0.28s ease !important;
+  }
+
+  html[data-theme="dark"] #dash-root .sx-glass,
+  html[data-theme="dark"] #dash-root .sx-kpi,
+  html[data-theme="dark"] #dash-root .sx-types,
+  html[data-theme="dark"] #dash-root .sx-dialbox.rd,
+  html[data-theme="dark"] #dash-root .sx-card,
+  html[data-theme="dark"] #dash-root .sx-wk,
+  html[data-theme="dark"] #dash-root .sx-floor,
+  html[data-theme="dark"] #dash-root .sx-panel,
+  html[data-theme="dark"] #dash-root .sx-scroll,
+  html[data-theme="dark"] #dash-root .io-doors {
+    background:
+      linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 38%),
+      var(--pro-glass) !important;
+  }
+
+  /* Микро-интерактив при наведении на карточки */
+  #dash-root .sx-kpi:hover,
+  #dash-root .sx-wk:hover,
+  #dash-root .sx-floor:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 0 var(--pro-highlight),
+      var(--pro-shadow-hover) !important;
+  }
+
+  /* 4. Герой-блок и главный процент готовности */
+  #dash-root .sx-headline h1 {
+    font-weight: 700 !important;
+    letter-spacing: -0.032em !important;
+    line-height: 1.04 !important;
+    background: linear-gradient(180deg, var(--io-ink) 20%, color-mix(in srgb, var(--io-ink) 68%, transparent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #dash-root .sx-headline h1 span {
+    -webkit-text-fill-color: var(--io-mut) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    margin-top: 0.6em !important;
+  }
+
+  #dash-root .sx-dial-n {
+    font-weight: 700 !important;
+    letter-spacing: -0.04em !important;
+  }
+
+  /* 5. Прогресс-бары с внутренним свечением */
+  #dash-root .rd-bar,
+  #dash-root .sx-wk-bar {
+    height: 10px !important;
+    border-radius: 999px !important;
+    background: var(--io-fill) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  #dash-root .rd-bar i.r,
+  #dash-root .sx-wk-bar i:first-child {
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(52, 199, 89, 0.45);
+    transition: width 0.65s var(--pro-ease) !important;
+  }
+
+  #dash-root .rd-bar i.w {
+    box-shadow: 0 0 10px rgba(255, 149, 0, 0.35);
+    transition: width 0.65s var(--pro-ease) !important;
+  }
+
+  /* 6. Плитки помещений (#room-grid) */
+  #dash-root .sx-rc {
+    border-radius: 18px !important;
+    border: 1px solid var(--pro-border) !important;
+    box-shadow:
+      inset 0 1px 0 var(--pro-highlight),
+      0 4px 14px -4px rgba(15, 23, 42, 0.07) !important;
+    transition: transform 0.28s var(--pro-ease), box-shadow 0.28s var(--pro-ease), border-color 0.2s !important;
+  }
+
+  #dash-root .sx-rc:hover {
+    transform: translateY(-2px) scale(1.015) !important;
+    background: var(--pro-glass-hover) !important;
+    box-shadow:
+      inset 0 1px 0 var(--pro-highlight),
+      0 12px 24px -6px rgba(15, 23, 42, 0.14) !important;
+  }
+
+  /* 7. Плавающая стеклянная панель навигации (Tabbar) */
+  #sx-tabbar {
+    position: fixed !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    box-sizing: border-box !important;
+    right: auto !important;
+    width: calc(100% - 24px) !important;
+    max-width: 440px !important;
+    padding: 6px !important;
+    gap: 4px !important;
+    border-radius: 999px !important;
+    background: var(--pro-glass-hover) !important;
+    backdrop-filter: blur(36px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
+    border: 1px solid var(--pro-border) !important;
+    box-shadow:
+      inset 0 1px 0 var(--pro-highlight),
+      0 14px 36px -8px rgba(15, 23, 42, 0.28) !important;
+    z-index: 90 !important;
+  }
+
+  #sx-tabbar button {
+    border-radius: 999px !important;
+    padding: 8px 14px !important;
+    transition: background 0.25s var(--pro-ease), color 0.2s, transform 0.15s !important;
+  }
+
+  @media (max-width: 600px) {
+    #sx-tabbar { gap: 2px !important; }
+    #sx-tabbar button {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 8px 2px !important;
+      font-size: 10px !important;
+    }
+  }
+
+  #sx-tabbar button:hover {
+    background: var(--io-fill) !important;
+  }
+
+  #sx-tabbar button.on,
+  #sx-tabbar button[aria-current="true"] {
+    background: var(--io-accent) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--io-accent) 45%, transparent) !important;
+  }
+
+  #sx-tabbar button.on svg,
+  #sx-tabbar button[aria-current="true"] svg {
+    stroke: #fff !important;
+  }
+
+  /* Отступ снизу, чтобы плавающий таббар не перекрывал таблицу */
+  #dash-root {
+    padding-bottom: 88px !important;
+  }
+
+  /* 8. Полировка реестра помещений и поиска */
+  #dash-root .sx-search {
+    padding: 10px 14px !important;
+    border-radius: 14px !important;
+    transition: box-shadow 0.2s, background 0.2s !important;
+  }
+
+  #dash-root .sx-search:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--io-accent) 28%, transparent) !important;
+  }
+
+  #rooms-table tbody tr {
+    transition: background-color 0.16s ease;
+  }
+
+  #rooms-table tbody tr:hover td {
+    background-color: color-mix(in srgb, var(--io-accent) 7%, transparent) !important;
+  }
+
+  #rooms-table tbody tr:hover td:first-child {
+    background-color: color-mix(in srgb, var(--io-accent) 12%, var(--io-glass-solid)) !important;
+  }
+</style>
+
+<script id="visual-pro-script">
+  /* Подсветка активного пункта плавающего меню при прокрутке и переключении вкладок */
+  (function () {
+    const bar = document.getElementById('sx-tabbar');
+    if (!bar) return;
+    const btns = Array.from(bar.querySelectorAll('button[data-go]'));
+    const secs = btns.map(b => document.getElementById(b.dataset.go)).filter(Boolean);
+
+    function setActive(id) {
+      btns.forEach(b => b.classList.toggle('on', b.dataset.go === id));
+    }
+
+    btns.forEach(b => b.addEventListener('click', () => setActive(b.dataset.go)));
+
+    if ('IntersectionObserver' in window && secs.length) {
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible && visible.target.id) setActive(visible.target.id);
+      }, { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.35] });
+      secs.forEach(s => obs.observe(s));
+    }
+    if (btns[0]) setActive(btns[0].dataset.go);
+  })();
+</script></body></html>

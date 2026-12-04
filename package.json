@@ -1,0 +1,5 @@
+{
+  "name": "mmc-dashboard",
+  "private": true,
+  "scripts": { "test": "node --test tests/dashboard.test.cjs" }
+}

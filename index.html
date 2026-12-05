@@ -2518,7 +2518,7 @@ body::before {
   left: 13%;
   top: 125px;
   perspective: 1000px;
-  pointer-events: none;
+  pointer-events: auto;
 }
 .glass-plate {
   position: absolute;
@@ -2918,6 +2918,44 @@ html[data-theme="light"] .glass-plate:nth-child(3) {
   .glass-plate.is-preview,
   .glass-plate:focus-visible {
     transform: rotateX(53deg) rotateZ(-27deg);
+  }
+}
+
+/* Stable, separated touch surfaces. Keep the 3D hover treatment on fine pointers. */
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  .glass-scene {
+    min-height: 420px;
+  }
+  .glass-model {
+    top: 110px;
+    left: 9%;
+    width: 82%;
+    height: 220px;
+    perspective: none;
+    touch-action: pan-y pinch-zoom;
+  }
+  .glass-model .glass-plate,
+  .glass-model .glass-plate.is-preview,
+  .glass-model .glass-plate:focus-visible {
+    inset: auto 0;
+    height: 96px;
+    margin: 0;
+    transform: rotate(-9deg) skewX(9deg);
+    transition: none;
+  }
+  .glass-model .glass-plate:nth-child(1) {
+    top: 124px;
+  }
+  .glass-model .glass-plate:nth-child(2) {
+    top: 62px;
+  }
+  .glass-model .glass-plate:nth-child(3) {
+    top: 0;
+  }
+  .glass-plate-label {
+    top: auto;
+    bottom: 8px;
+    right: 12px;
   }
 }
 </style></head><body><div id="dash-root">
@@ -4598,12 +4636,59 @@ function drawRoomCard(room, prog) {
     '<div class="glass-model" role="group" aria-label="Интерактивные планы этажей">'+['1','3','6'].map(function(f){return '<button type="button" class="glass-plate" data-scene-floor="'+f+'" aria-label="'+f+' этаж. Открыть интерактивный план"><img src="plans/'+f+'.webp" alt="" draggable="false"><span class="glass-plate-label">'+f+' этаж <span aria-hidden="true">↗</span></span></button>'}).join('')+'</div>'+
     '<div class="glass-orbit" aria-hidden="true"><span>1 · 3 · 6</span></div>'+
     '<nav class="glass-floor-nav" aria-label="Перейти к плану этажа">'+['1','3','6'].map(function(f){return '<button type="button" data-scene-floor="'+f+'"><span><b>'+f+' этаж</b><small data-scene-count="'+f+'">Помещения</small></span><strong data-scene-progress="'+f+'">—</strong></button>'}).join('')+'</nav>';
-  scene.addEventListener('click',function(e){var b=e.target.closest('[data-scene-floor]');if(!b)return;window.controlLevel.openFloor(b.dataset.sceneFloor);$('#plan').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});if(e.detail===0){var target=$('[data-floor-view="'+b.dataset.sceneFloor+'"]');if(target)target.focus({preventScroll:true});}});
+  /* Floor scene input: keep taps independent of hover and synthetic mouse clicks. */
+  function bindFloorScene(scene, activate) {
+    let press = null, lastTouch = null;
+    const button = e => e.target.closest('[data-scene-floor]');
+    const start = (e, x, y, id) => {
+      const b = button(e);
+      press = b ? { b, x, y, id, scroll: window.scrollY } : null;
+    };
+    const end = (e, x, y, id) => {
+      const p = press;
+      press = null;
+      if (!p || p.id !== id || !p.b.isConnected) return;
+      if (Math.hypot(x-p.x,y-p.y)>12 || Math.abs(window.scrollY-p.scroll)>8) return;
+      if (e.cancelable) e.preventDefault();
+      lastTouch = { floor:p.b.dataset.sceneFloor, time:Date.now() };
+      activate(lastTouch.floor, false);
+    };
+    if (window.PointerEvent) {
+      scene.addEventListener('pointerdown', e => {
+        if(e.pointerType==='touch'){if(e.isPrimary===false){press=null;return;}start(e,e.clientX,e.clientY,e.pointerId);}
+      }, {passive:true});
+      scene.addEventListener('pointerup', e => {
+        if(e.pointerType==='touch') end(e,e.clientX,e.clientY,e.pointerId);
+      });
+      scene.addEventListener('pointercancel', () => {press=null});
+    } else {
+      scene.addEventListener('touchstart', e => {
+        if(e.touches.length!==1){press=null;return;}
+        const t=e.touches[0];start(e,t.clientX,t.clientY,t.identifier);
+      }, {passive:true});
+      scene.addEventListener('touchend', e => {
+        const t=e.changedTouches[0];if(t)end(e,t.clientX,t.clientY,t.identifier);
+      }, {passive:false});
+      scene.addEventListener('touchcancel', () => {press=null});
+    }
+    scene.addEventListener('click', e => {
+      const b=button(e);if(!b)return;
+      // Some mobile browsers still emit a compatibility click after pointerup.
+      if(e.detail!==0 && lastTouch && lastTouch.floor===b.dataset.sceneFloor && Date.now()-lastTouch.time<800){e.preventDefault();return;}
+      activate(b.dataset.sceneFloor,e.detail===0);
+    });
+  }
+  /* End floor scene input. */
+  bindFloorScene(scene,function(f,keyboard){
+    window.controlLevel.openFloor(f);
+    $('#plan').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+    if(keyboard){var target=$('[data-floor-view="'+f+'"]');if(target)target.focus({preventScroll:true});}
+  });
   dn.querySelector('[data-hv="systems"]').addEventListener('click',function(){$('#systems').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
   function previewFloor(f){scene.querySelectorAll('[data-scene-floor]').forEach(function(b){b.classList.toggle('is-preview',b.dataset.sceneFloor===f)});}
-  scene.addEventListener('pointerover',function(e){var b=e.target.closest('[data-scene-floor]');if(b)previewFloor(b.dataset.sceneFloor)});
+  scene.addEventListener('pointerover',function(e){var b=e.target.closest('[data-scene-floor]');if(b&&e.pointerType!=='touch'&&matchMedia('(hover: hover) and (pointer: fine)').matches)previewFloor(b.dataset.sceneFloor)});
   scene.addEventListener('pointerleave',function(){previewFloor(null)});
-  scene.addEventListener('focusin',function(e){var b=e.target.closest('[data-scene-floor]');if(b)previewFloor(b.dataset.sceneFloor)});
+  scene.addEventListener('focusin',function(e){var b=e.target.closest('[data-scene-floor]');if(b&&b.matches(':focus-visible'))previewFloor(b.dataset.sceneFloor)});
   scene.addEventListener('focusout',function(e){if(!scene.contains(e.relatedTarget))previewFloor(null)});
   function updateScene(){
     var selected=$('[data-floor-view][aria-pressed="true"]');

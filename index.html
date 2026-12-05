@@ -2836,6 +2836,90 @@ html[data-theme="light"] .glass-plate:nth-child(3) {
     margin-top: 10px;
   }
 }
+
+/* The projected floor layers share the same floor controller as the plan toolbar. */
+.glass-scene-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--mut);
+}
+.glass-plate {
+  appearance: none;
+  padding: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  color: #f3faff;
+  text-align: left;
+  transition:
+    transform 0.24s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.glass-plate img {
+  pointer-events: none;
+  user-select: none;
+}
+.glass-plate-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  border: 1px solid rgba(235, 249, 255, 0.55);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgba(26, 53, 75, 0.7);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+.glass-plate.is-selected {
+  border-color: #b6f0ff;
+}
+.glass-plate.is-preview,
+.glass-plate:focus-visible {
+  opacity: 1;
+  transform: translateY(-12px) rotateX(53deg) rotateZ(-27deg);
+  border-color: #d7f7ff;
+  box-shadow:
+    0 0 0 2px rgba(182, 240, 255, 0.6),
+    0 15px 44px rgba(137, 224, 255, 0.22),
+    inset 0 0 35px rgba(218, 243, 255, 0.15);
+  outline: none;
+}
+.glass-floor-nav button.is-preview,
+.glass-floor-nav button.is-selected {
+  background: var(--soft);
+  border-color: var(--line);
+  box-shadow: inset 0 1px 5px rgba(255, 255, 255, 0.1);
+}
+@media (max-width: 760px) {
+  .glass-scene-hint {
+    font-size: 9px;
+    max-width: 220px;
+    margin-top: 6px;
+  }
+  .glass-plate-label {
+    top: 6px;
+    right: 8px;
+    font-size: 12px;
+    gap: 7px;
+    padding: 4px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-plate {
+    transition: none;
+  }
+  .glass-plate.is-preview,
+  .glass-plate:focus-visible {
+    transform: rotateX(53deg) rotateZ(-27deg);
+  }
+}
 </style></head><body><div id="dash-root">
 
 
@@ -4510,13 +4594,21 @@ function drawRoomCard(room, prog) {
     '<div class="hv-orgs" id="hv-orgs"></div>';
   var hero=mk('div','glass-hero');
   var scene=mk('section','glass-scene');scene.setAttribute('aria-label','Планы объекта: быстрый переход к этажу');
-  scene.innerHTML='<div class="glass-scene-head"><div><span class="glass-kicker">Пространство объекта</span><h2>Цифровой контур</h2></div><span class="glass-live"><i></i>МЧП</span></div>'+
-    '<div class="glass-model" aria-hidden="true">'+['1','3','6'].map(function(f){return '<div class="glass-plate"><img src="plans/'+f+'.webp" alt=""></div>'}).join('')+'</div>'+
+  scene.innerHTML='<div class="glass-scene-head"><div><span class="glass-kicker">Пространство объекта</span><h2>Цифровой контур</h2><p class="glass-scene-hint">Выберите слой, чтобы открыть план этажа</p></div><span class="glass-live"><i></i>МЧП</span></div>'+
+    '<div class="glass-model" role="group" aria-label="Интерактивные планы этажей">'+['1','3','6'].map(function(f){return '<button type="button" class="glass-plate" data-scene-floor="'+f+'" aria-label="'+f+' этаж. Открыть интерактивный план"><img src="plans/'+f+'.webp" alt="" draggable="false"><span class="glass-plate-label">'+f+' этаж <span aria-hidden="true">↗</span></span></button>'}).join('')+'</div>'+
     '<div class="glass-orbit" aria-hidden="true"><span>1 · 3 · 6</span></div>'+
     '<nav class="glass-floor-nav" aria-label="Перейти к плану этажа">'+['1','3','6'].map(function(f){return '<button type="button" data-scene-floor="'+f+'"><span><b>'+f+' этаж</b><small data-scene-count="'+f+'">Помещения</small></span><strong data-scene-progress="'+f+'">—</strong></button>'}).join('')+'</nav>';
-  scene.addEventListener('click',function(e){var b=e.target.closest('[data-scene-floor]');if(!b)return;window.controlLevel.openFloor(b.dataset.sceneFloor);$('#plan').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});});
+  scene.addEventListener('click',function(e){var b=e.target.closest('[data-scene-floor]');if(!b)return;window.controlLevel.openFloor(b.dataset.sceneFloor);$('#plan').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});if(e.detail===0){var target=$('[data-floor-view="'+b.dataset.sceneFloor+'"]');if(target)target.focus({preventScroll:true});}});
   dn.querySelector('[data-hv="systems"]').addEventListener('click',function(){$('#systems').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
-  function updateScene(){var F=dash.data('by_floor');if(F.status!=='ok')return;['1','3','6'].forEach(function(f){var row=F.data.find(function(r){return r.module==='Все'&&String(r.floor)===f});if(row){scene.querySelector('[data-scene-count="'+f+'"]').textContent=row.rooms+' пом.';scene.querySelector('[data-scene-progress="'+f+'"]').textContent=row.ready_pct+'%';}});}
+  function previewFloor(f){scene.querySelectorAll('[data-scene-floor]').forEach(function(b){b.classList.toggle('is-preview',b.dataset.sceneFloor===f)});}
+  scene.addEventListener('pointerover',function(e){var b=e.target.closest('[data-scene-floor]');if(b)previewFloor(b.dataset.sceneFloor)});
+  scene.addEventListener('pointerleave',function(){previewFloor(null)});
+  scene.addEventListener('focusin',function(e){var b=e.target.closest('[data-scene-floor]');if(b)previewFloor(b.dataset.sceneFloor)});
+  scene.addEventListener('focusout',function(e){if(!scene.contains(e.relatedTarget))previewFloor(null)});
+  function updateScene(){
+    var selected=$('[data-floor-view][aria-pressed="true"]');
+    scene.querySelectorAll('[data-scene-floor]').forEach(function(b){var on=!!selected&&b.dataset.sceneFloor===selected.dataset.floorView;b.classList.toggle('is-selected',on);b.setAttribute('aria-pressed',String(on))});
+    var F=dash.data('by_floor');if(F.status!=='ok')return;['1','3','6'].forEach(function(f){var row=F.data.find(function(r){return r.module==='Все'&&String(r.floor)===f});if(row){scene.querySelector('[data-scene-count="'+f+'"]').textContent=row.rooms+' пом.';scene.querySelector('[data-scene-progress="'+f+'"]').textContent=row.ready_pct+'%';}});}
   dash.onData(updateScene);updateScene();hero.append(scene,dn);ov.insertBefore(hero,main);
   var T=[['plan','Схема этажей','Готовность на планах','plan','#e2f6ee','#0f9d78'],['low','Отстающие','Сначала худшие','low','#fdf1dc','#c27a12'],['norm','Ниже нормы','Площадь по СП 158','norm','#fde7e4','#c2493b'],['works','Бригады','Кто что делает','crew','#e7eefc','#3d63c9'],['rooms','Таблица','Все помещения','table','#efeefa','#6a55c2'],['sheet','Google-таблица','Исходные данные','sheet','#eef2ef','#41504b']];
   var tc=mk('div','hv-card hv-donut');tc.innerHTML='<div class="hv-ch"><b>Быстрый переход</b></div>';var tg=mk('div','hv-tiles');

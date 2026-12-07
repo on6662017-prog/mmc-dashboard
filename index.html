@@ -2564,41 +2564,6 @@ body::before {
   margin-bottom: 35px;
   background: rgba(230, 145, 171, 0.18);
 }
-.glass-orbit {
-  position: absolute;
-  left: 30px;
-  bottom: 112px;
-  width: 72px;
-  height: 72px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--soft);
-  color: var(--mut);
-  font-size: 9px;
-  box-shadow: inset 0 0 0 10px rgba(210, 235, 248, 0.025);
-}
-.glass-orbit::before,
-.glass-orbit::after {
-  content: "";
-  position: absolute;
-  background: var(--line);
-}
-.glass-orbit::before {
-  width: 1px;
-  height: 90px;
-}
-.glass-orbit::after {
-  width: 90px;
-  height: 1px;
-}
-.glass-orbit span {
-  z-index: 1;
-  background: var(--bg2);
-  border-radius: 50%;
-  padding: 5px;
-}
 .glass-floor-nav {
   position: absolute;
   bottom: 24px;
@@ -2729,9 +2694,6 @@ html[data-theme="light"] .glass-plate:nth-child(3) {
   }
   .glass-floor-nav strong {
     font-size: 17px;
-  }
-  .glass-orbit {
-    display: none;
   }
 }
 @media (max-width: 760px) {
@@ -4731,7 +4693,7 @@ function drawRoomCard(room, prog) {
   d.addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea|select/i.test((d.activeElement||{}).tagName||'')){e.preventDefault();q.focus()}});
 
   /* --- шапка обзора --- */
-  var head=mk('div','hv-head');head.innerHTML='<div><span class="glass-kicker">Контроль строительной готовности</span><h1>Всё под<span>контролем.</span></h1></div>';
+  var head=mk('div','hv-head');head.innerHTML='<div><span class="glass-kicker">Контроль строительной готовности</span></div>';
   var kp=$('#kpis');
   if(kp){kp.classList.add('hv-kpis');var ic=['done','work','rooms'];[].forEach.call(kp.querySelectorAll('.sx-kpi'),function(k,i){var w=mk('div','hv-kw');while(k.firstChild)w.append(k.firstChild);k.append(w);k.prepend(mk('span','hv-ki',svg(ic[i]||'done')));
       var l=w.querySelector('.sx-kpi-l'),v=w.querySelector('.sx-kpi-v');if(l&&v)w.insertBefore(v,l)});
@@ -4755,7 +4717,6 @@ function drawRoomCard(room, prog) {
   var scene=mk('section','glass-scene');scene.setAttribute('aria-label','Цифровой контур: интерактивные планы этажей');
   scene.innerHTML='<div class="glass-scene-head"><div><span class="glass-kicker">Пространство объекта</span><h2>Цифровой контур</h2><p class="glass-scene-hint">Нажмите на слой — исследуйте этаж прямо здесь</p></div><span class="glass-live"><i></i>МЧП</span></div>'+
     '<div class="glass-model" role="group" aria-label="Интерактивные планы этажей">'+['1','3','6'].map(function(f){return '<button type="button" class="glass-plate" data-scene-floor="'+f+'" aria-label="'+f+' этаж. Открыть интерактивный план"><img src="plans/'+f+'.webp" alt="" draggable="false"><span class="glass-plate-label">'+f+' этаж <span aria-hidden="true">＋</span></span></button>'}).join('')+'</div>'+
-    '<div class="glass-orbit" aria-hidden="true"><span>1 · 3 · 6</span></div>'+
     '<nav class="glass-floor-nav" aria-label="Выбрать этаж в цифровом контуре">'+['1','3','6'].map(function(f){return '<button type="button" data-scene-floor="'+f+'"><span><b>'+f+' этаж</b><small data-scene-count="'+f+'">Помещения</small></span><strong data-scene-progress="'+f+'">—</strong></button>'}).join('')+'</nav>';
   /* Floor scene input: keep taps independent of hover and synthetic mouse clicks. */
   function bindFloorScene(scene, activate) {
@@ -4813,7 +4774,7 @@ function drawRoomCard(room, prog) {
   function showScene(open) {
     scene.classList.toggle('is-expanded',open);hero.classList.toggle('is-detail',open);
     workspace.hidden=!open;back.hidden=!open;
-    $('.glass-model',scene).hidden=open;$('.glass-orbit',scene).hidden=open;
+    $('.glass-model',scene).hidden=open;
     $('.glass-scene-hint',scene).textContent=open?'Перетаскивайте план, меняйте масштаб и выбирайте помещения.':'Нажмите на слой — исследуйте этаж прямо здесь';
   }
   function activateFloor(f,keyboard) {
